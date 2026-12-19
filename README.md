@@ -103,6 +103,33 @@ With `iverilog` and `vvp` on PATH, run `npm run simulate`. This compiles [the sl
 
 The reset fault is observable only in the 64 runs per column with a second reset. The stall fault needs a blocked output and a distinguishable incoming byte. These are counts for a bounded schedule, not a proof over arbitrary streams.
 
+## Optional integration check
+
+Can an agent recover enough RTL from the code index to reproduce the failure?
+And what should a host say when it only has a search result, without the trace?
+
+The [review checkout](https://github.com/tututtt/knolo-core/tree/422b6ce0b7a7363c9636c800bbabb012cc81188e) combines three proposed changes to Knolo. It includes the [RTL index](https://github.com/HiveForensics-AI/knolo-core/pull/1983), the [Magentic adapter](https://github.com/HiveForensics-AI/knolo-core/pull/1984) and [Box section boundaries](https://github.com/HiveForensics-AI/knolo-core/pull/1986). These are review builds. The regular lab above uses published packages and works independently.
+
+Use a fresh Python 3.13 environment, Node 24.24 or later in the 24.x series, Icarus Verilog and Git. Start in this lab after `npm ci`. The commands assume the sibling directory `knolo-review` is unused. They use a local checkout that you trust and have reviewed.
+
+```sh
+git clone --depth 1 --branch verify/combined-lanes https://github.com/tututtt/knolo-core.git ../knolo-review
+git -C ../knolo-review rev-parse HEAD
+# Expected 422b6ce0b7a7363c9636c800bbabb012cc81188e
+cd ../knolo-review
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build --workspace @knolo/code
+npm run build --workspace @knolo/box
+npm run build --workspace @knolo/mcp
+python -m pip install -r examples/magentic/requirements.txt
+cd ../knolo-ready-valid-lab
+node scripts/crosscheck.mjs ../knolo-review
+```
+
+Set `PYTHON` to the interpreter path if the command is not `python`. The check reads the three module bodies from the index and compiles the extracted `slice` and `capture` in a temporary directory. The control finishes clean. Mode 1 drops the replacement and mode 2 replays the old byte, both at edge 3.
+
+Box then rebuilds the seven notes. The script checks that the exported image is byte-for-byte identical to the published fixture. Magentic sends nine concurrent lookups to a local MCP process and replays the resulting receipts in a fresh process. Six lookups return an excerpt. The other three (`alias`, `stale`, `drop`) match multiple articles, so this host withholds a quote. The trace-aware demo can go further because it also sees the pins.
+
 ## Rebuild or adapt
 
 After intentional changes, `node scripts/simulate.mjs --record` replaces the simulation record. `npm run build` replaces the image, transcript and receipts. Update the pins and measurements here if they change. Ordinary verification leaves the recorded files untouched. Git stores the V5 file as binary and the text fixtures with LF line endings.
