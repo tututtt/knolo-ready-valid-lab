@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { pack, withServer, json, save, receipt } from './knolo.mjs';
 import { names, example, classify, checkWitness, selectSource } from './cases.mjs';
 import { display, parseCSV } from './monitor.mjs';
+import { readVCD } from './vcd.mjs';
 
 const [action = 'verify', target = 'alias'] = process.argv.slice(2);
 assert(['verify', 'build', 'demo'].includes(action));
@@ -38,11 +39,13 @@ async function run() {
   await withServer(cfg, async call => {
     for (const name of action === 'demo' ? [target] : names) {
       const own = !names.includes(name);
-      const item = own ? classify(parseCSV(readFileSync(name, 'utf8'))) : example(name);
+      const vcd = own && /\.vcd$/i.test(name) ? await readVCD(name, process.argv[4]) : null;
+      const item = own ? classify(vcd?.rows ?? parseCSV(readFileSync(name, 'utf8'))) : example(name);
       const { rows, outcome, query, page } = item;
       if (!own) checkWitness(name, item);
       if (action === 'demo') {
         console.log(display(rows, outcome));
+        if (vcd) console.log('Sample just before VCD tick #' + vcd.ticks[outcome.cycle]);
         console.log(outcome);
         if (name === 'alias') {
           console.log('Same pins for control and replay with 11 repeated. Now use distinct bytes:');

@@ -29,7 +29,27 @@ The tests include 4,096 independently generated legal request/readiness pairs. T
 
 Other demonstrations are `hold`, `flush`, `ready`, `reference`, `pending` and `source`. The last two use a shortened capture and a deliberately altered source respectively.
 
-## Bring a trace
+## Read an Icarus VCD directly
+
+To see why edge ordering matters, compile the [short capture bench](rtl/capture.sv) with Icarus. Run in a fresh checkout. The bench writes `trace.vcd` in the working directory, replacing any file with that name.
+
+```sh
+iverilog -g2012 -s capture -o capture.vvp rtl/slice.sv rtl/capture.sv
+vvp capture.vvp +mode=1
+npm run demo -- trace.vcd capture.dut
+```
+
+Look at edge 3, immediately **before tick #35000** in this 1 ps trace. Mode 1 has already lost 22. Try mode 2 for a valid output of 11, or mode 0 for the reference. The reader also accepts `capture` as the scope for the top-level pins. The two scopes must produce identical samples.
+
+For your own VCD, select one dotted module scope with the eight names below. Use single-bit logic for the controls, and eight-bit vectors for both data ports. The reader supports the conventional Icarus ASCII layout with one declaration or value change per line. It keeps only these pin values and the extracted samples.
+
+| Clock and reset | Source | Receiver |
+| --- | --- | --- |
+| `clk`, `rst` | `iv`, `ir`, `din[7:0]` | `ov`, `ready`, `dout[7:0]` |
+
+Start with clock low and reset active on the first rising edge. Drive stimulus before the sampling tick. For a rising edge at time T, the reader uses the last values at times **strictly less than T**. It ignores every update at T for that sample, even an output line written before the clock line. This removes file-order dependence for nonblocking register updates. A zero-delay testbench race cannot be resolved from this view. Tick numbers use the VCD's own timescale. The reader rejects unknown clocks, unknown sampled controls or active payloads, dump gaps and multiple transitions of the clock at one tick.
+
+## Bring a CSV trace
 
 Save the following as `capture.csv` and run `npm run demo -- capture.csv`. The first data row is edge 0. The final row shows the missing replacement.
 
@@ -64,7 +84,7 @@ The shared query is `old byte simultaneous replacement`. [The monitor](scripts/m
 
 ## Reproduce all 1,536 simulations
 
-With `iverilog` and `vvp` on PATH, run `npm run simulate`. This compiles [the slice and testbench](rtl/slice.sv) and checks the full stream digest, eight example traces and counts against [runs.json](runs.json). Every configuration covers 64 downstream readiness masks on edges 1–6, with and without a second reset at edge 3. Edges 7–16 drain. The source offers four bytes per run, repeating 11 or sending 11, 22, 33, 44. The monitor sees no fault selector.
+With `iverilog` and `vvp` on PATH, run `npm run simulate`. This compiles [the slice and testbench](rtl/slice.sv) and checks the full stream digest, eight example traces and counts against [runs.json](runs.json). It also compares three independent VCD captures in both scopes with the corresponding six sampled rows. Every configuration covers 64 downstream readiness masks on edges 1–6, with and without a second reset at edge 3. Edges 7–16 drain. The source offers four bytes per run, repeating 11 or sending 11, 22, 33, 44. The monitor sees no fault selector.
 
 | First discrepancy by variant | Distinct inputs, out of 128 | Equal inputs, out of 128 |
 | --- | ---: | ---: |
