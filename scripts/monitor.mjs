@@ -39,7 +39,10 @@ export function diagnose(rows) {
       return result(last === 'swap' ? 'drop' : 'missing', pending, null);
     }
     if (ov && pending !== dout) {
-      return result(last === 'stall' ? 'hold' : last === 'swap' ? 'stale' : 'data', pending, dout);
+      // A mismatch after turnover is evidence of replay only when it exactly
+      // repeats the previous output. Other byte corruptions are unclassified.
+      const replay = last === 'swap' && dout === rows[cycle - 1][6];
+      return result(last === 'stall' ? 'hold' : replay ? 'stale' : 'data', pending, dout);
     }
     // A throughput check specific to this design, separate from data integrity.
     const expectedIR = Number(!ov || ready);

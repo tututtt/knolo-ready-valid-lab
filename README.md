@@ -69,6 +69,12 @@ rst,iv,ir,din,ov,ready,dout
 
 The pages describe the included fixtures. Use the edge and byte values from **your** trace when comparing a new example.
 
+### When the checker withholds a citation
+
+Suppose the slice retires 11 and accepts 22. A valid 11 at the next edge matches the replay example. A valid 99 produces a generic data mismatch with no article. Similarly, the ready-bubble article applies only when a full slot can drain and input ready stays low. A wrong ready value under other conditions is still reported.
+
+For the replay check, an observable turnover is a simultaneous transfer with a following non-reset sample. On a clean trace with at least one observable turnover, the checker flags a blind spot if every such turnover uses equal bytes. Other transfers can use distinct bytes. A reset before the next sample cancels that comparison.
+
 ## Check the evidence without running the simulator
 
 - [Image](evidence/slice.v5) · [Decisions and complete verify/cite outputs](evidence/transcript.json) · [Drop bundle](evidence/drop.json) · [Replay bundle](evidence/stale.json)

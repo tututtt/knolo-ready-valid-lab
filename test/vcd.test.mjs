@@ -36,6 +36,16 @@ test('a payload update at a rising edge cannot repair setup in an earlier sample
   await assert.rejects(parse(reset, write, '#15', '1a', '1!', release), /Unknown dout/);
 });
 
+test('reject a change of value type instead of silently reusing old data', async () => {
+  const start = [...reset, ...write, '#15', '1a', '1!', 'b1011 %'];
+  for (const bad of ['r4.0 %', 'sunknown %', 'r4.0 e']) {
+    await assert.rejects(parse(start, bad, release), /Expected logic data/);
+  }
+  await assert.rejects(parse(start, '1%', release), /Expected vector data/);
+  const valid = await parse(start, 'r4.0 unselected', 'svalue elsewhere', release);
+  assert.equal(diagnose(valid.rows).code, 'clean');
+});
+
 test('retain exact tick labels beyond Number precision, including adjacent ticks', async () => {
   const result = await parse(reset, write, '#9007199254740992', 'b11111111 #', '#9007199254740993', '1a');
   assert.equal(result.ticks[1], '9007199254740993');

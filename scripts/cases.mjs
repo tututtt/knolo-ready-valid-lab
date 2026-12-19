@@ -20,10 +20,24 @@ const queries = {
   clean: 'reference run simultaneous transfers'
 };
 
+function allObservedSwapsRepeat(rows) {
+  let observed = false;
+  for (let i = 0; i + 1 < rows.length; i++) {
+    const [rst, iv, ir, din, ov, ready, dout] = rows[i];
+    if (rst || !iv || !ir || !ov || !ready || rows[i + 1][0]) continue;
+    observed = true;
+    if (din !== dout) return false;
+  }
+  return observed;
+}
+
 export function classify(rows) {
   const outcome = diagnose(rows);
-  const values = new Set(rows.filter(([rst, iv, ir]) => !rst && iv && ir).map(r => r[3]));
-  const aliasRisk = outcome.code === 'clean' && outcome.turns > 0 && values.size === 1;
+  if (outcome.code === 'ready') {
+    const [, , , , ov, ready] = rows[outcome.cycle];
+    if (!ov || !ready) return { rows, outcome };
+  }
+  const aliasRisk = outcome.code === 'clean' && allObservedSwapsRepeat(rows);
   const key = aliasRisk ? 'alias' : outcome.code;
   const page = ['pending', 'source', 'clean'].includes(key) ? 'boundary' : key;
   if (!Object.hasOwn(queries, key)) return { rows, outcome };

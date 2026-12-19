@@ -70,6 +70,45 @@ test('unknown patterns return an observation without a guessed article', () => {
   assert.equal(verdict(R, P, [0,1,0,33,1,0,0], D), 'source');
 });
 
+test('only the byte just retired is a replay candidate after a swap', () => {
+  for (const old of [0, 11, 255]) {
+    const replacement = (old + 1) % 256;
+    for (let output = 0; output < 256; output++) {
+      const trace = [R, [0,1,1,old,0,1,0], [0,1,1,replacement,1,1,old], [0,0,1,0,1,1,output]];
+      const { page, outcome } = classify(trace);
+      if (output === old) assert.equal(page, 'stale');
+      else if (output === replacement) assert.equal(outcome.code, 'clean');
+      else {
+        assert.equal(outcome.code, 'data');
+        assert.equal(page, undefined);
+      }
+    }
+  }
+});
+
+test('ready bubble citations only apply to a full slot that can drain', () => {
+  for (const ov of [0, 1]) for (const ready of [0, 1]) {
+    const invalid = Number(ov && !ready);
+    const { page, query, outcome } = classify([R, ...(ov ? [P] : []), [0,1,invalid,22,ov,ready,0]]);
+    assert.equal(outcome.code, 'ready');
+    assert.equal(outcome.expected, 1 - invalid);
+    if (ov && ready) assert.equal(page, 'ready');
+    else assert.equal(query, undefined);
+  }
+});
+
+test('replay observability depends on turnovers, not all input bytes', () => {
+  const put = byte => [0,1,1,byte,0,1,0];
+  const take = byte => [0,0,1,0,1,1,byte];
+  const swap = (a, b) => [0,1,1,b,1,1,a];
+  const first = [R, put(11), take(11)];
+  assert.equal(classify([...first, put(22), swap(22, 22), take(22)]).page, 'alias');
+  assert.equal(classify([...first, put(22), swap(22, 33), take(33)]).page, 'boundary');
+  assert.equal(classify([...first, put(22), swap(22, 22), R]).page, 'boundary');
+  assert.equal(classify([R, put(22), swap(22, 33), R, put(44), swap(44, 44), take(44)]).page, 'alias');
+  assert.equal(classify([R, put(22), swap(22, 22)]).page, 'boundary');
+});
+
 test('refuse ambiguous, partial, off-root and wrong-source hits', () => {
   const ok = { imageId: 'files', stateRoot: pin.stateRoot, match: 'all',
     excerpt: 'source: knowledge/drop.md\nlocator: lines 1-3' };

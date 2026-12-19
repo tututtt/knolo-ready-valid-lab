@@ -78,11 +78,17 @@ export async function parseVCD(lines, scope) {
     }
     if (line === '$end' && dumping) { dumping = false; continue; }
     if (line.startsWith('$')) throw new Error('Unsupported VCD control: ' + line);
-    if (/^[rRsS]\S+\s+\S+$/.test(line)) continue; // unrelated real or string
-    const change = /^([01xXzZ])(\S+)$/.exec(line) ?? /^[bB]([01xXzZ]+)\s+(\S+)$/.exec(line);
+    const other = /^[rRsS]\S+\s+(\S+)$/.exec(line);
+    if (other) {
+      if (ids.has(other[1])) throw new Error('Expected logic data for a selected pin');
+      continue;
+    }
+    const scalar = /^([01xXzZ])(\S+)$/.exec(line);
+    const change = scalar ?? /^[bB]([01xXzZ]+)\s+(\S+)$/.exec(line);
     if (!change) throw new Error('Expected one VCD value change per line');
     const [, bits, id] = change;
     for (const name of ids.get(id) ?? []) {
+      if (scalar && widths[name] > 1) throw new Error('Expected vector data for ' + name);
       if (bits.length > widths[name]) throw new Error('Value too wide for ' + name);
       if (name === 'clk' && bits !== pins.clk) {
         if (!/^[01]$/.test(bits)) throw new Error('Unknown clock');
