@@ -1,0 +1,409 @@
+{
+  "pin": {
+    "sha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+    "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301",
+    "bytes": 10727,
+    "chunks": 7
+  },
+  "cases": {
+    "alias": {
+      "decision": {
+        "outcome": {
+          "code": "clean",
+          "cycle": 16,
+          "expected": null,
+          "observed": null,
+          "accepted": 4,
+          "retired": 4,
+          "flushed": 0,
+          "turns": 3,
+          "stalls": 0
+        },
+        "query": "identical payloads replay",
+        "source": "knowledge/alias.md",
+        "objectId": "sha256-f58c476b2ca5e37db07a154b6dc9ad73fb47895505fde10059ee9f6b922a2e42",
+        "rank": 1,
+        "shortlist": [
+          "sha256-f58c476b2ca5e37db07a154b6dc9ad73fb47895505fde10059ee9f6b922a2e42",
+          "sha256-6e4a121f5221172c11e89559c46b109f828dfbfe5bb47e957a67fb92fda16e48"
+        ]
+      },
+      "outputs": {
+        "verify": {
+          "ok": true,
+          "version": "knolo-receipt-bundle-v1",
+          "type": "openclaw-knolo-query-v1",
+          "receiptId": "qr_2db4ade716194a1e91d31353",
+          "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+          "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301",
+          "principal": "box:reader",
+          "redactedCaller": true,
+          "integrity": "record-and-replay",
+          "decision": "allow"
+        },
+        "cite": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-fad33a63da6a8d1befd39a5de4566016978543fbbfdd8be93eb72dd90eb1ffd0",
+          "pack": {
+            "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+            "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301"
+          }
+        }
+      }
+    },
+    "stale": {
+      "decision": {
+        "outcome": {
+          "code": "stale",
+          "cycle": 3,
+          "expected": 22,
+          "observed": 11,
+          "accepted": 2,
+          "retired": 1,
+          "flushed": 0,
+          "turns": 1,
+          "stalls": 0
+        },
+        "query": "old byte simultaneous replacement",
+        "source": "knowledge/stale.md",
+        "objectId": "sha256-6e4a121f5221172c11e89559c46b109f828dfbfe5bb47e957a67fb92fda16e48",
+        "rank": 1,
+        "shortlist": [
+          "sha256-6e4a121f5221172c11e89559c46b109f828dfbfe5bb47e957a67fb92fda16e48",
+          "sha256-8190e55dd71eeb25bc50daa9e1b12d5633823313a2b868470c6c9ad3df02af87"
+        ]
+      },
+      "outputs": {
+        "verify": {
+          "ok": true,
+          "version": "knolo-receipt-bundle-v1",
+          "type": "openclaw-knolo-query-v1",
+          "receiptId": "qr_116f4f83bff04e26ab67c728",
+          "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+          "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301",
+          "principal": "box:reader",
+          "redactedCaller": true,
+          "integrity": "record-and-replay",
+          "decision": "allow"
+        },
+        "cite": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-5e99192bceeaaab4cd513e6b34f2a6eb3a2ca8309f788ed31344801a1a786dd3",
+          "pack": {
+            "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+            "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301"
+          }
+        }
+      }
+    },
+    "drop": {
+      "decision": {
+        "outcome": {
+          "code": "drop",
+          "cycle": 3,
+          "expected": 22,
+          "observed": null,
+          "accepted": 2,
+          "retired": 1,
+          "flushed": 0,
+          "turns": 1,
+          "stalls": 0
+        },
+        "query": "old byte simultaneous replacement",
+        "source": "knowledge/drop.md",
+        "objectId": "sha256-8190e55dd71eeb25bc50daa9e1b12d5633823313a2b868470c6c9ad3df02af87",
+        "rank": 2,
+        "shortlist": [
+          "sha256-6e4a121f5221172c11e89559c46b109f828dfbfe5bb47e957a67fb92fda16e48",
+          "sha256-8190e55dd71eeb25bc50daa9e1b12d5633823313a2b868470c6c9ad3df02af87"
+        ]
+      },
+      "outputs": {
+        "verify": {
+          "ok": true,
+          "version": "knolo-receipt-bundle-v1",
+          "type": "openclaw-knolo-query-v1",
+          "receiptId": "qr_2a95af4d0b6340ec9722db22",
+          "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+          "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301",
+          "principal": "box:reader",
+          "redactedCaller": true,
+          "integrity": "record-and-replay",
+          "decision": "allow"
+        },
+        "cite": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-630bc482537d89f56ae8a2d956261385bc6efb635bd46b6639898148bf0410a2",
+          "pack": {
+            "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+            "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301"
+          }
+        }
+      }
+    },
+    "hold": {
+      "decision": {
+        "outcome": {
+          "code": "hold",
+          "cycle": 3,
+          "expected": 11,
+          "observed": 22,
+          "accepted": 1,
+          "retired": 0,
+          "flushed": 0,
+          "turns": 0,
+          "stalls": 1
+        },
+        "query": "output changes stall backpressure",
+        "source": "knowledge/hold.md",
+        "objectId": "sha256-ed2e6b26f198d6e788ea2bb5a0ed0b94a16bce47ea2526e0c9eac1d82bcd2e41",
+        "rank": 1,
+        "shortlist": [
+          "sha256-ed2e6b26f198d6e788ea2bb5a0ed0b94a16bce47ea2526e0c9eac1d82bcd2e41"
+        ]
+      },
+      "outputs": {
+        "verify": {
+          "ok": true,
+          "version": "knolo-receipt-bundle-v1",
+          "type": "openclaw-knolo-query-v1",
+          "receiptId": "qr_833ffda5960c4c8aada0188c",
+          "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+          "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301",
+          "principal": "box:reader",
+          "redactedCaller": true,
+          "integrity": "record-and-replay",
+          "decision": "allow"
+        },
+        "cite": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-25bb9f3aece1cd4d38b621fb18bcbde1e671249d95e83604bb4136ac5fa73b41",
+          "pack": {
+            "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+            "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301"
+          }
+        }
+      }
+    },
+    "flush": {
+      "decision": {
+        "outcome": {
+          "code": "flush",
+          "cycle": 4,
+          "expected": null,
+          "observed": 22,
+          "accepted": 2,
+          "retired": 1,
+          "flushed": 1,
+          "turns": 1,
+          "stalls": 0
+        },
+        "query": "reset old visible output",
+        "source": "knowledge/flush.md",
+        "objectId": "sha256-4bcb3f8c66d49c1cc705739a325bbeeeb5aa10887fc4b8d804395af4698cd6fe",
+        "rank": 1,
+        "shortlist": [
+          "sha256-4bcb3f8c66d49c1cc705739a325bbeeeb5aa10887fc4b8d804395af4698cd6fe"
+        ]
+      },
+      "outputs": {
+        "verify": {
+          "ok": true,
+          "version": "knolo-receipt-bundle-v1",
+          "type": "openclaw-knolo-query-v1",
+          "receiptId": "qr_c40ec83365af44449bb060ae",
+          "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+          "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301",
+          "principal": "box:reader",
+          "redactedCaller": true,
+          "integrity": "record-and-replay",
+          "decision": "allow"
+        },
+        "cite": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-cbce557e1c9784f724ff49df34ca1e64ea17c727f8a41aaa00d85a30185db7c3",
+          "pack": {
+            "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+            "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301"
+          }
+        }
+      }
+    },
+    "ready": {
+      "decision": {
+        "outcome": {
+          "code": "ready",
+          "cycle": 2,
+          "expected": 1,
+          "observed": 0,
+          "accepted": 1,
+          "retired": 0,
+          "flushed": 0,
+          "turns": 0,
+          "stalls": 0
+        },
+        "query": "ready bubble full slot",
+        "source": "knowledge/ready.md",
+        "objectId": "sha256-d74c7cebad7264be505b9d8c51384d54b6c3e8e09f9c5924da235c98c10cff85",
+        "rank": 1,
+        "shortlist": [
+          "sha256-d74c7cebad7264be505b9d8c51384d54b6c3e8e09f9c5924da235c98c10cff85"
+        ]
+      },
+      "outputs": {
+        "verify": {
+          "ok": true,
+          "version": "knolo-receipt-bundle-v1",
+          "type": "openclaw-knolo-query-v1",
+          "receiptId": "qr_8875ca5ca63d48559b76aeaa",
+          "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+          "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301",
+          "principal": "box:reader",
+          "redactedCaller": true,
+          "integrity": "record-and-replay",
+          "decision": "allow"
+        },
+        "cite": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-6b91553c1f292a9c6b8b341353a1ddbc0c27bb9b0d510742b09071b3a2dc835b",
+          "pack": {
+            "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+            "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301"
+          }
+        }
+      }
+    },
+    "pending": {
+      "decision": {
+        "outcome": {
+          "code": "pending",
+          "cycle": 1,
+          "expected": 11,
+          "observed": null,
+          "accepted": 1,
+          "retired": 0,
+          "flushed": 0,
+          "turns": 0,
+          "stalls": 0
+        },
+        "query": "trace ends outstanding byte",
+        "source": "knowledge/boundary.md",
+        "objectId": "sha256-9f846e925b181d0288e29166832a43da0bd7f95815ca5bd702c209af5d1ef2fd",
+        "rank": 1,
+        "shortlist": [
+          "sha256-9f846e925b181d0288e29166832a43da0bd7f95815ca5bd702c209af5d1ef2fd"
+        ]
+      },
+      "outputs": {
+        "verify": {
+          "ok": true,
+          "version": "knolo-receipt-bundle-v1",
+          "type": "openclaw-knolo-query-v1",
+          "receiptId": "qr_94e31ecbe2bf47808f5cc726",
+          "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+          "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301",
+          "principal": "box:reader",
+          "redactedCaller": true,
+          "integrity": "record-and-replay",
+          "decision": "allow"
+        },
+        "cite": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-1d1ca54f484e6889394611c43488f01786731d5f429059145afdc5cc452af85c",
+          "pack": {
+            "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+            "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301"
+          }
+        }
+      }
+    },
+    "source": {
+      "decision": {
+        "outcome": {
+          "code": "source",
+          "cycle": 3,
+          "expected": 22,
+          "observed": 33,
+          "accepted": 1,
+          "retired": 0,
+          "flushed": 0,
+          "turns": 0,
+          "stalls": 1
+        },
+        "query": "source changes blocked byte",
+        "source": "knowledge/boundary.md",
+        "objectId": "sha256-9f846e925b181d0288e29166832a43da0bd7f95815ca5bd702c209af5d1ef2fd",
+        "rank": 1,
+        "shortlist": [
+          "sha256-9f846e925b181d0288e29166832a43da0bd7f95815ca5bd702c209af5d1ef2fd"
+        ]
+      },
+      "outputs": {
+        "verify": {
+          "ok": true,
+          "version": "knolo-receipt-bundle-v1",
+          "type": "openclaw-knolo-query-v1",
+          "receiptId": "qr_398b02917112448192930286",
+          "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+          "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301",
+          "principal": "box:reader",
+          "redactedCaller": true,
+          "integrity": "record-and-replay",
+          "decision": "allow"
+        },
+        "cite": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-3b7da7fa0c3ed4bdab760bdaab0f9a7e06eebe4030a7b0645f3ecbe5b5003675",
+          "pack": {
+            "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+            "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301"
+          }
+        }
+      }
+    },
+    "reference": {
+      "decision": {
+        "outcome": {
+          "code": "clean",
+          "cycle": 16,
+          "expected": null,
+          "observed": null,
+          "accepted": 4,
+          "retired": 4,
+          "flushed": 0,
+          "turns": 3,
+          "stalls": 0
+        },
+        "query": "reference run simultaneous transfers",
+        "source": "knowledge/boundary.md",
+        "objectId": "sha256-9f846e925b181d0288e29166832a43da0bd7f95815ca5bd702c209af5d1ef2fd",
+        "rank": 1,
+        "shortlist": [
+          "sha256-9f846e925b181d0288e29166832a43da0bd7f95815ca5bd702c209af5d1ef2fd"
+        ]
+      },
+      "outputs": {
+        "verify": {
+          "ok": true,
+          "version": "knolo-receipt-bundle-v1",
+          "type": "openclaw-knolo-query-v1",
+          "receiptId": "qr_a274aedc69e44dabbf706b06",
+          "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+          "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301",
+          "principal": "box:reader",
+          "redactedCaller": true,
+          "integrity": "record-and-replay",
+          "decision": "allow"
+        },
+        "cite": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-0b48b6d753258524362a911c34264f08abaf5ba5f7afb7451b8795025cba4c72",
+          "pack": {
+            "byteSha256": "4cf97f2b097bf5137f2312c91cf5df37c7f104e8b928ca02f79332741cf4addb",
+            "stateRoot": "sha256-0c6b8bfd9b46f62b9ce4fe422c1fa5a02b83dfbaa0c7d153a3021476d638c301"
+          }
+        }
+      }
+    }
+  }
+}
